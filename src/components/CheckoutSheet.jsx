@@ -45,7 +45,7 @@ export function InlinePaymentForm({ orderId, paymentMethod = "card", onError, on
       ...(paymentMethod === "mb_way" ? { fields: { billingDetails: { phone: "always" } } } : {}),
     }} />
     <button type="submit" disabled={!stripe || submitting} className="acid-btn w-full bg-brand-red text-white disabled:opacity-50">
-      {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Processing payment…</> : "Pay securely"}
+      {submitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Processing payment…</> : "Pay"}
     </button>
   </form>;
 }
@@ -315,7 +315,7 @@ export default function CheckoutSheet({ item, offer, onClose }) {
 
         {error && <p role="alert" className="mt-3 text-xs text-brand-red">{error}</p>}
         {!paymentClientSecret ? <button onClick={pay} disabled={busy || !checkoutOption || loading} className="acid-btn mt-4 w-full bg-brand-red text-white disabled:opacity-50">
-          {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Preparing secure payment…</> : `Continue to payment · ${formatMoney(totals.total)}`}
+          {busy ? <><Loader2 className="h-4 w-4 animate-spin" /> Preparing payment…</> : `Continue to payment · ${formatMoney(totals.total)}`}
         </button> : stripePromise ? <Elements stripe={stripePromise} options={{ clientSecret: paymentClientSecret, appearance: { theme: "stripe" } }}>
           <InlinePaymentForm orderId={paymentOrderId} paymentMethod={paymentMethod} onError={setError} onBusy={setBusy} />
         </Elements> : <p role="alert" className="mt-3 text-xs text-brand-red">Stripe is not configured in this app yet.</p>}

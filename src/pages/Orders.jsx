@@ -103,7 +103,12 @@ export default function Orders() {
   const confirmReceipt = async (order) => {
     setBusyId(order.id);
     try {
-      await supabase.functions.invoke("releasePayout", { body: { orderId: order.id } });
+      const { data, error } = await supabase.functions.invoke("releasePayout", { body: { orderId: order.id } });
+      if (error) throw error;
+      if (data?.error) throw new Error(data.error);
+      if (data?.order?.status !== "completed" || !data.order.completed_date) {
+        throw new Error("The payout was not confirmed. Please refresh and try again.");
+      }
       setNotice("Thanks! The seller has been paid.");
       await load();
     } catch (e) {

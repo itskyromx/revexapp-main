@@ -28,7 +28,17 @@ Deno.serve(async (req) => {
     if (order.buyer_id !== user.id && profile?.role !== 'admin') {
       return new Response(JSON.stringify({ error: 'Only the buyer can confirm this order' }), { status: 403, headers: corsHeaders });
     }
-    if (order.status === 'completed') return new Response(JSON.stringify({ order }), { headers: corsHeaders });
+    if (order.status === 'completed') {
+      if (order.completed_date) return new Response(JSON.stringify({ order }), { headers: corsHeaders });
+      const { data: repaired, error } = await admin.from('orders')
+        .update({ completed_date: order.updated_at || new Date().toISOString() })
+        .eq('id', order.id)
+        .is('completed_date', null)
+        .select()
+        .single();
+      if (error) throw error;
+      return new Response(JSON.stringify({ order: repaired }), { headers: corsHeaders });
+    }
     if (order.status !== 'paid' && order.status !== 'in_transit') {
       return new Response(JSON.stringify({ error: "This order can't be confirmed yet" }), { status: 400, headers: corsHeaders });
     }

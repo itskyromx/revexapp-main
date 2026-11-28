@@ -1,5 +1,6 @@
 import { formatMoney, ORDER_STATUS_LABELS, ORDER_STATUS_STYLES } from "@/lib/payments";
-import { ShieldCheck, Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { MessageCircle, ShieldCheck, Loader2 } from "lucide-react";
 import OrderTracking from "@/components/OrderTracking";
 import OrderRatingBlock from "@/components/OrderRatingBlock";
 
@@ -48,6 +49,12 @@ export default function OrderCard({ order, role, busy, onPay, onConfirm, review,
       )}
 
       {children}
+
+      {role === "buyer" && order.seller_id && (
+        <Link to={`/chat/${order.seller_id}?itemId=${encodeURIComponent(order.item_id || "")}`} className="acid-btn mt-3 flex w-full justify-center bg-card text-xs">
+          <MessageCircle className="h-4 w-4" /> Text seller
+        </Link>
+      )}
 
       {role === "buyer" && order.status === "in_transit" && (
         <button onClick={onConfirm} disabled={busy} className="acid-btn bg-brand-red text-white w-full mt-3 text-xs disabled:opacity-50">

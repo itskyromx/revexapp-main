@@ -28,7 +28,13 @@ Deno.serve(async (req) => {
     if (order.buyer_id !== user.id && profile?.role !== 'admin') {
       return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: corsHeaders });
     }
-    if (order.status !== 'awaiting_payment') return new Response(JSON.stringify({ order }), { headers: corsHeaders });
+    if (order.status !== 'awaiting_payment') {
+      if (['paid', 'in_transit', 'completed'].includes(order.status)) {
+        const { error: itemUpdateError } = await admin.from('items').update({ status: 'sold' }).eq('id', order.item_id);
+        if (itemUpdateError) throw itemUpdateError;
+      }
+      return new Response(JSON.stringify({ order }), { headers: corsHeaders });
+    }
     let paymentIntentId = order.stripe_payment_intent_id;
     if (!paymentIntentId && order.stripe_session_id) {
       const legacySession = await stripeRequest(`checkout/sessions/${order.stripe_session_id}`, undefined, 'GET');
@@ -62,7 +68,8 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ order: current }), { headers: corsHeaders });
     }
 
-    await admin.from('items').update({ status: 'reserved' }).eq('id', order.item_id);
+    const { error: itemUpdateError } = await admin.from('items').update({ status: 'sold' }).eq('id', order.item_id);
+    if (itemUpdateError) throw itemUpdateError;
     if (order.offer_id) {
       await admin.from('offers').update({ status: 'accepted' }).eq('id', order.offer_id);
     }
