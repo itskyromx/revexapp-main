@@ -4,7 +4,6 @@ import { Check, Loader2 } from "lucide-react";
 import { toDate } from "@/lib/revex";
 
 export default function PersonalDetailsSection({ user, setUser }) {
-  const [phone, setPhone] = useState(user?.phone || "");
   const [address, setAddress] = useState(user?.shipping_address || "");
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -26,9 +25,9 @@ export default function PersonalDetailsSection({ user, setUser }) {
     setSaved(false);
     try {
       const { error } = await supabase.from('profiles')
-        .update({ phone: phone.trim(), shipping_address: address.trim() }).eq('id', user.id);
+        .update({ shipping_address: address.trim() }).eq('id', user.id);
       if (error) throw error;
-      setUser({ ...user, phone: phone.trim(), shipping_address: address.trim() });
+      setUser({ ...user, shipping_address: address.trim() });
       setSaved(true);
     } catch (e) {
       setError(e.message || "Couldn't save your details.");
@@ -46,21 +45,6 @@ export default function PersonalDetailsSection({ user, setUser }) {
             <span className="text-sm truncate">{value}</span>
           </div>
         ))}
-        <p className="text-[11px] text-muted-foreground">
-          Your account name and email are set when you sign up and can't be changed here.
-        </p>
-      </div>
-
-      <div>
-        <span className="acid-label">Phone number</span>
-        <input
-          type="tel"
-          className="acid-input mt-1"
-          placeholder="+351 900 000 000"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-        />
-        <p className="text-[11px] text-muted-foreground mt-1">Private — never shown on your profile.</p>
       </div>
 
       <div>

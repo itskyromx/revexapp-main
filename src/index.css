@@ -100,7 +100,7 @@
 
   .acid-card {
     @apply bg-card border-[3px] border-border;
-    box-shadow: 8px 8px 0 0 hsl(var(--foreground));
+    box-shadow: 2px 2px 0 0 hsl(var(--foreground));
   }
   .acid-card-sm {
     @apply bg-card border-2 border-border;
@@ -108,7 +108,7 @@
   }
   .acid-btn {
     @apply inline-flex items-center justify-center gap-2 font-display uppercase tracking-tight border-[3px] border-border px-5 py-2.5 transition-transform active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
-    box-shadow: 5px 5px 0 0 hsl(var(--foreground));
+    box-shadow: 3px 3px 0 0 hsl(var(--foreground));
   }
   .acid-btn:active { box-shadow: 0 0 0 0 hsl(var(--foreground)); }
   .acid-chip {

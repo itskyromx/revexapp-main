@@ -79,7 +79,7 @@ export default function SavedPaymentMethods() {
           {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />} Add card
         </button>
       </div>
-      <p className="text-xs text-muted-foreground">Add a card securely through Stripe. Revex never receives or stores your full card number.</p>
+      <p className="text-xs text-muted-foreground">Add a card and save it for future purchases. Revex never receives or stores your full card number.</p>
       {methods.length === 0 ? <p className="text-sm text-muted-foreground">No saved cards yet.</p> : <div className="space-y-2">
         {methods.map((method) => <div key={method.id} className="acid-card-sm bg-card p-2.5 flex items-center gap-2">
           <CreditCard className="w-4 h-4 shrink-0" />

@@ -97,9 +97,6 @@ export default function ProfileSection({ user, setUser }) {
           minLength={3}
           maxLength={20}
         />
-        <p className="text-[11px] text-muted-foreground mt-1">
-          {t("Your unique name across Revex, shown on your profile, items, listings and chats.")}
-        </p>
       </div>
 
       <div>
